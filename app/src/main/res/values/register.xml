@@ -1,0 +1,14 @@
+<resources>
+    <!-- Register Page -->
+    <string name="create_account">Create Account</string>
+    <string name="full_name">Full Name</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="register">Register</string>
+    <string name="link_login">Already have an account? Login</string>
+
+    <!-- Login Page -->
+    <string name="login">Login</string>
+    <string name="link_register">Don not have an account? Create one</string>
+    <string name="btn_login_desc">Press to login</string>
+</resources>
