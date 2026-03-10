@@ -21,16 +21,30 @@ class RegisterActivity : AppCompatActivity() {
         val loginLink = findViewById<TextView>(R.id.tvLoginLink)
 
         btnRegister.setOnClickListener {
-            val name = etName.text.toString()
-            val email = etEmail.text.toString()
-            val password = etPassword.text.toString()
 
-            if (name.isEmpty() || email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show()
-            } else {
-                Toast.makeText(this, "Account Created!", Toast.LENGTH_SHORT).show()
-                // Here you can call your backend API or save data locally
+            val name = etName.text.toString().trim()
+            val email = etEmail.text.toString().trim()
+            val password = etPassword.text.toString().trim()
+
+            if (name.isEmpty()) {
+                etName.error = "Enter your name"
+                return@setOnClickListener
             }
+
+            if (email.isEmpty()) {
+                etEmail.error = "Enter email"
+                return@setOnClickListener
+            }
+
+            if (password.isEmpty()) {
+                etPassword.error = "Enter password"
+                return@setOnClickListener
+            }
+
+            Toast.makeText(this, "Account Created!", Toast.LENGTH_SHORT).show()
+
+            // Example: go to Login screen
+            startActivity(Intent(this, LoginActivity::class.java))
         }
 
         loginLink.setOnClickListener {
